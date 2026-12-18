@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grade Report System</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="login" class="login-shell">
+  <div class="login-art">
+    <div class="brand-mark">G<span>R</span></div>
+    <div class="eyebrow">ACADEMIC INTELLIGENCE</div>
+    <h1>Every mark.<br><em>A clearer picture.</em></h1>
+    <p>A focused workspace for student records, teacher management, attendance, and section timetables.</p>
+    <div class="login-foot">GRADE REPORT SYSTEM · JECRC FOUNDATION</div>
+  </div>
+  <div class="login-panel">
+    <div class="panel-top" style="justify-content:space-between"><span style="display:flex;align-items:center;gap:12px"><span class="mini-mark">GR</span><span>GRADE REPORT SYSTEM</span></span><button class="secondary" id="loginThemeToggle" type="button">◐ Theme</button></div>
+    <div class="login-copy">
+      <div class="eyebrow">WELCOME BACK</div>
+      <h2>Sign in to continue</h2>
+      <p>Use your assigned project account.</p>
+    </div>
+    <div class="seg role-seg" role="tablist" aria-label="Select role">
+      <button type="button" class="active" data-login-role="hod">HOD</button>
+      <button type="button" data-login-role="teacher">Teacher</button>
+      <button type="button" data-login-role="student">Student</button>
+    </div>
+    <form id="loginForm">
+      <label>Username<input id="username" autocomplete="username" required placeholder="Enter username"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label>
+      <button class="primary wide" type="submit">Sign in <span>↗</span></button>
+      <div id="loginError" class="error"></div>
+    </form>
+    <div class="demo-access">
+      <b>Staff access</b>
+      <div>HOD: hod / hod123</div>
+      <div>Teacher: teacher / teacher123</div>
+      <small>Student credentials are generated individually when the HOD registers each student.</small>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="side-brand">
+      <div class="mini-mark">GR</div>
+      <div><b>grade report</b><small>ACADEMIC CONSOLE</small></div>
+    </div>
+    <div class="side-label">WORKSPACE</div>
+    <nav>
+      <button class="nav active" data-view="overview"><span>◫</span> Overview</button>
+      <button class="nav hidden" data-view="my-class"><span>★</span> My class</button>
+      <button class="nav" data-view="sections"><span>▤</span> Sections</button>
+      <button class="nav" data-view="students"><span>♙</span> Students</button>
+      <button class="nav" data-view="teachers"><span>⚑</span> Teachers</button>
+      <button class="nav" data-view="subjects"><span>◳</span> Subjects</button>
+      <button class="nav hidden" data-view="marks"><span>✳</span> Marks entry</button>
+      <button class="nav hidden" data-view="attendance"><span>◷</span> Attendance</button>
+      <button class="nav hidden" data-view="assessments"><span>✓</span> Assignments</button>
+      <button class="nav hidden" data-view="timetable"><span>▦</span> Timetable</button>
+      <button class="nav hidden" data-view="analytics"><span>▥</span> Analytics &amp; alerts</button>
+      <button class="nav hidden" data-view="feedback"><span>✎</span> Student feedback</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="secure-dot"></div><span>Local database connected</span>
+      <button type="button" id="openCmdBtn">Quick jump (Ctrl+K)</button>
+      <button type="button" id="logout">Sign out ↗</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumb">GRADE REPORT SYSTEM <span>/</span> <b id="crumb">Overview</b></div>
+        <h1 id="pageTitle">Academic overview</h1>
+      </div>
+      <div class="user-chip">
+        <button class="secondary" id="themeToggle" type="button">◐ Theme</button>
+        <div class="avatar" id="avatar">H</div>
+        <div><b id="userName">HOD</b><small id="userRole">HOD</small></div>
+      </div>
+    </header>
+
+    <section id="view-overview" class="view">
+      <div class="welcome">
+        <div>
+          <div class="eyebrow light">ACADEMIC SESSION · LOCAL WORKSPACE</div>
+          <h2 id="bannerHeading">Good work starts with<br><em>good records.</em></h2>
+          <p id="bannerSub">Manage sections, faculty subject assignments, student rolls and schedules.</p>
+        </div>
+        <div class="welcome-orbit"><div class="orbit-ring"></div><div class="orbit-core">GR<span>↗</span></div></div>
+      </div>
+
+      <div id="staffMetrics" class="metrics">
+        <article class="metric" id="tileStudents"><div class="metric-icon indigo">♙</div><small>TOTAL STUDENTS</small><strong id="mStudents">—</strong><span>Registered records</span></article>
+        <article class="metric" id="tileTeachers"><div class="metric-icon indigo">⚑</div><small>TOTAL TEACHERS</small><strong id="mTeachers">—</strong><span>Faculty accounts</span></article>
+        <article class="metric" id="tileSections"><div class="metric-icon mint">▤</div><small>SECTIONS</small><strong id="mSections">—</strong><span>Active cohorts</span></article>
+        <article class="metric" id="tileSubjects"><div class="metric-icon mint">◳</div><small>SUBJECTS</small><strong id="mSubjects">—</strong><span>Academic subjects</span></article>
+        <article class="metric hidden" id="tileMarks"><div class="metric-icon amber">✳</div><small>MARKS ENTERED</small><strong id="mMarks">—</strong><span id="mProgress">Across all students</span></article>
+        <article class="metric hidden" id="tileAverage"><div class="metric-icon rose">◌</div><small>AVERAGE MARKS</small><strong id="mAverage">—</strong><span>Out of 100</span></article>
+      </div>
+
+      <div id="staffQuickWrap">
+        <div class="section-row"><div><div class="eyebrow">QUICK ACCESS</div><h3>What would you like to do?</h3></div></div>
+        <div class="quick-grid">
+          <button data-go="sections" data-role="hod"><span>▤</span><b>Manage sections</b><small>Create sections &amp; assign CCs</small></button>
+          <button data-go="students" data-role="hod"><span>＋</span><b>Add a student</b><small>Register an academic record</small></button>
+          <button data-go="teachers" data-role="hod"><span>⚑</span><b>Add a teacher</b><small>Create accounts &amp; assign subjects</small></button>
+          <button data-go="subjects" data-role="hod"><span>◳</span><b>Manage subjects</b><small>Set subject codes and max marks</small></button>
+          <button class="hidden" data-go="marks" data-role="teacher"><span>✳</span><b>Enter marks</b><small>Save or update subject marks</small></button>
+          <button class="hidden" data-go="attendance" data-role="teacher"><span>◷</span><b>Attendance</b><small>Mark daily student attendance</small></button>
+          <button class="hidden" data-go="assessments" data-role="teacher"><span>✓</span><b>Assignments</b><small>Create assignments and scores</small></button>
+          <button class="hidden" data-go="timetable" data-role="teacher"><span>▦</span><b>Timetable</b><small>View or edit section schedules</small></button>
+        </div>
+        <div class="note"><b>Grading note</b><span>Prototype grading scale: A+ ≥90, A ≥80, B ≥70, C ≥60, D ≥50, F below 50. This is a project-defined sample scale, not an official JECRC grading policy.</span></div>
+      </div>
+
+      <div id="studentDashboard" class="hidden"></div>
+    </section>
+
+    <section id="view-my-class" class="view hidden">
+      <div class="section-row">
+        <div><div class="eyebrow">CLASS COORDINATOR</div><h3>My class</h3><p class="muted">Roster, attendance alerts (&lt; 75%), monitoring list and timetable for your coordinated section.</p></div>
+        <div id="myClassSwitcher" class="seg"></div>
+      </div>
+      <div id="myClassContent"></div>
+    </section>
+
+    <section id="view-sections" class="view hidden">
+      <div class="section-row"><div><div class="eyebrow">COHORTS</div><h3>Sections &amp; Class Coordinators</h3><p class="muted">Create sections and assign one Class Coordinator (CC) teacher per section.</p></div></div>
+      <div class="content-grid">
+        <div class="card form-card">
+          <h4>Create section</h4>
+          <form id="sectionForm">
+            <div class="two">
+              <label>Class / Branch<input name="class_name" value="CSAI" required></label>
+              <label>Section name<input name="name" required placeholder="e.g. A"></label>
+            </div>
+            <label>Semester<select name="semester"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+            <label>Class Coordinator (optional)<select name="cc_teacher_id" id="sectionCcSelect"><option value="">None</option></select></label>
+            <button class="primary" type="submit">Create section ↗</button>
+            <div class="form-msg" id="sectionMsg"></div>
+          </form>
+        </div>
+        <div class="card table-card">
+          <div class="table-head"><h4>All sections</h4></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>SECTION</th><th>SEM</th><th>STUDENTS</th><th>CLASS COORDINATOR</th><th></th></tr></thead><tbody id="sectionsTable"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-students" class="view hidden">
+      <div class="section-row">
+        <div><div class="eyebrow">ACADEMIC RECORDS</div><h3>Student directory</h3><p class="muted">Students grouped by section and sorted alphabetically by name.</p></div>
+        <div id="studentSectionSeg" class="seg"></div>
+      </div>
+      <div id="credBanner" class="cred-banner hidden" role="status">
+        <span id="credBannerText"></span>
+        <button type="button" class="secondary" id="credBannerClose">Dismiss</button>
+      </div>
+      <div class="content-grid">
+        <div class="card form-card" id="studentFormCard">
+          <h4>Register student</h4>
+          <form id="studentForm">
+            <label>Full name<input name="name" required placeholder="e.g. Aditi Sharma"></label>
+            <label>Roll number<input name="roll_no" required placeholder="Unique roll number"></label>
+            <div class="two">
+              <label>Class / Branch<input name="class_name" value="CSAI" required></label>
+              <label>Semester<select name="semester"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+            </div>
+            <label>Section<select name="section_id" id="studentSectionSelect"><option value="">Unassigned</option></select></label>
+            <label>Email (optional)<input name="email" type="email" placeholder="student@example.com"></label>
+            <button class="primary" type="submit">Save student ↗</button>
+            <div class="form-msg" id="studentMsg"></div>
+          </form>
+        </div>
+        <div class="card table-card">
+          <div class="table-head">
+            <h4>Registered students</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <input id="studentSearch" placeholder="Search name or roll no.">
+              <select id="bulkMoveSelect"><option value="">Move selected to...</option></select>
+              <button class="secondary" id="bulkMoveBtn" type="button">Move selected</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table><thead><tr><th><input type="checkbox" id="selectAllStudents" aria-label="Select all"></th><th>STUDENT</th><th>ROLL NUMBER</th><th>SECTION</th><th>SEM</th><th></th></tr></thead><tbody id="studentsTable"></tbody></table>
+          </div>
+        </div>
+      </div>
+      <div class="card form-card" id="importCard" style="margin-top:16px">
+        <h4>Bulk import students (CSV)</h4>
+        <p class="muted">Required headers: name,roll_no,class_name,semester. Optional: section,email.</p>
+        <textarea id="studentCsv" rows="3" placeholder="name,roll_no,class_name,semester,section,email&#10;Aditi Sharma,CSAI101,CSAI,3,A,aditi@example.com"></textarea>
+        <button class="primary" id="importStudents" type="button" style="margin-top:8px">Import CSV</button>
+        <div id="importMsg" class="form-msg"></div>
+      </div>
+    </section>
+
+    <section id="view-teachers" class="view hidden">
+      <div class="section-row"><div><div class="eyebrow">FACULTY MANAGEMENT</div><h3>Teacher directory</h3><p class="muted">Add teachers and assign subject-section pairs.</p></div></div>
+      <div class="content-grid">
+        <div style="display:grid;gap:14px">
+          <div class="card form-card" id="teacherFormCard">
+            <h4>Add teacher</h4>
+            <form id="teacherForm">
+              <label>Full name<input name="name" required placeholder="e.g. Prof. Rajesh Verma"></label>
+              <label>Username<input name="username" required placeholder="e.g. rajesh.verma"></label>
+              <label>Password<input name="password" type="password" required minlength="3" placeholder="Set login password"></label>
+              <label>Initial subject (optional)<select name="subject_id" id="teacherSubject"><option value="">Assign later</option></select></label>
+              <label>Initial section (optional)<select name="section_id" id="teacherSection"><option value="">All sections</option></select></label>
+              <button class="primary" type="submit">Save teacher ↗</button>
+              <div class="form-msg" id="teacherMsg"></div>
+            </form>
+          </div>
+          <div class="card form-card">
+            <h4>Assign subject to teacher</h4>
+            <form id="assignForm">
+              <label>Teacher<select name="teacher_id" id="assignTeacherSelect" required></select></label>
+              <label>Subject<select name="subject_id" id="assignSubjectSelect" required></select></label>
+              <label>Section<select name="section_id" id="assignSectionSelect"><option value="">All sections</option></select></label>
+              <button class="secondary" type="submit" style="width:100%">Add assignment</button>
+              <div class="form-msg" id="assignMsg"></div>
+            </form>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="table-head"><h4>Registered teachers</h4></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>TEACHER</th><th>USERNAME</th><th>ASSIGNED SUBJECTS &amp; SECTIONS</th><th>CC OF</th><th></th></tr></thead><tbody id="teachersTable"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-subjects" class="view hidden">
+      <div class="section-row"><div><div class="eyebrow">CURRICULUM</div><h3>Subject catalogue</h3><p class="muted">Define subjects and their maximum marks.</p></div></div>
+      <div class="content-grid">
+        <div class="card form-card">
+          <h4>Add subject</h4>
+          <form id="subjectForm">
+            <label>Subject name<input name="name" required placeholder="e.g. Software Engineering"></label>
+            <label>Subject code<input name="code" required placeholder="e.g. SE301"></label>
+            <label>Maximum marks<input name="max_marks" type="number" min="1" step="0.5" value="100" required></label>
+            <button class="primary" type="submit">Save subject ↗</button>
+            <div class="form-msg" id="subjectMsg"></div>
+          </form>
+        </div>
+        <div class="card table-card">
+          <div class="table-head"><h4>Available subjects</h4></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>SUBJECT</th><th>CODE</th><th>MAX MARKS</th><th></th></tr></thead><tbody id="subjectsTable"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-marks" class="view hidden">
+      <div class="section-row">
+        <div><div class="eyebrow">TEACHER INPUT</div><h3>Marks entry</h3><p class="muted">Enter marks inline for your assigned subjects and sections.</p></div>
+        <div id="marksSectionSeg" class="seg"></div>
+      </div>
+      <div class="split-grid">
+        <div class="card table-card">
+          <div class="table-head">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <h4>Subject:</h4>
+              <select id="marksSubjectSelect"></select>
+            </div>
+            <button class="primary" id="saveMarksLedgerBtn" type="button">Save ledger marks ↗</button>
+          </div>
+          <div class="form-msg" id="marksMsg" style="margin-bottom:8px"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>STUDENT</th><th>ROLL NO</th><th>SECTION</th><th>MARKS</th><th>MAX</th></tr></thead>
+              <tbody id="marksLedgerTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div style="display:grid;gap:14px">
+          <div class="card form-card">
+            <h4>Score distribution</h4>
+            <div id="marksHistogram"></div>
+          </div>
+          <div class="card form-card">
+            <h4>Bulk import marks (CSV)</h4>
+            <p class="muted">Headers: roll_no,subject_code,marks.</p>
+            <textarea id="marksCsv" rows="3" placeholder="roll_no,subject_code,marks&#10;CSAI101,SE301,86"></textarea>
+            <button class="primary" id="importMarks" type="button" style="margin-top:8px">Import marks</button>
+            <div id="importMarksMsg" class="form-msg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-attendance" class="view hidden">
+      <div class="section-row">
+        <div><div class="eyebrow">CLASSROOM OPERATIONS</div><h3>Attendance register</h3><p class="muted" id="attSubcopy">Mark daily attendance and review each student's attendance history.</p></div>
+        <div id="attSectionSeg" class="seg"></div>
+      </div>
+      <div class="card table-card">
+        <div class="table-head">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input id="attendanceDate" type="date">
+            <button class="secondary" id="markAllPresentBtn" type="button">Mark all present</button>
+            <button class="secondary" id="exportAttendance" type="button">↓ Export CSV</button>
+          </div>
+          <div class="att-summary" id="attSummary"></div>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>SECTION</th><th>STATUS</th></tr></thead><tbody id="attendanceTable"></tbody></table>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+          <button class="primary" id="saveAttendance" type="button">Save attendance</button>
+          <div id="attendanceMsg" class="form-msg" style="margin:0"></div>
+        </div>
+        <div id="studentHeatWrap" class="hidden" style="margin-top:14px">
+          <div class="eyebrow">RECENT ATTENDANCE</div>
+          <div id="studentHeatStrip" class="heat-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-assessments" class="view hidden">
+      <div class="section-row">
+        <div><div class="eyebrow">CONTINUOUS EVALUATION</div><h3>Assignments</h3><p class="muted">Create assignments and record scores for the class.</p></div>
+        <div id="assessSectionSeg" class="seg"></div>
+      </div>
+      <div class="card form-card" id="assessmentCreate" style="margin-bottom:14px">
+        <h4>Create assignment</h4>
+        <form id="assessmentForm" class="marks-form">
+          <label>Assignment title<input name="title" required placeholder="Assignment 1"></label>
+          <label>Subject<select name="subject_id" id="assessmentSubject" required></select></label>
+          <label>Maximum marks<input name="max_marks" type="number" min="1" step="0.5" value="20"></label>
+          <label>Due date<input name="due_date" type="date"></label>
+          <button class="primary" type="submit">Create assignment</button>
+        </form>
+        <div id="assessmentMsg" class="form-msg"></div>
+      </div>
+      <div class="card table-card">
+        <div class="table-head"><h4>Assignment register</h4><select id="assessmentSelect"></select></div>
+        <div id="assessmentScoreArea"></div>
+        <div id="assessmentList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <section id="view-timetable" class="view hidden">
+      <div class="section-row">
+        <div>
+          <div class="eyebrow">WEEKLY SCHEDULE</div>
+          <h3>Section timetable</h3>
+          <p class="muted" id="ttMetaLine">Select a section to view or edit its weekly schedule.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div id="ttSectionSeg" class="seg"></div>
+          <button class="secondary" id="ttPublishBtn" type="button">Publish</button>
+          <button class="secondary" onclick="window.print()" type="button">Print</button>
+        </div>
+      </div>
+      <div id="ttNotice" class="card form-card hidden" style="margin-bottom:14px"></div>
+      <div id="ttWorkspace">
+        <div id="ttEditorBar" class="card form-card" style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <div class="eyebrow">DRAG A SUBJECT CHIP INTO A CELL OR CLICK ANY CELL TO EDIT</div>
+            <div id="ttNowBanner" class="mono" style="font-size:11px;color:var(--blue)"></div>
+          </div>
+          <div id="ttChips" class="tt-chips"></div>
+          <details style="margin-top:8px">
+            <summary style="font-size:11px;cursor:pointer;color:var(--muted)">Period timings, CSV import &amp; official file upload</summary>
+            <div class="two" style="margin-top:12px">
+              <div>
+                <h4>Period timings</h4>
+                <div id="ttTimingsForm" style="display:grid;gap:6px"></div>
+                <button class="secondary" id="saveTimingsBtn" type="button" style="margin-top:8px">Save timings</button>
+              </div>
+              <div>
+                <h4>CSV import</h4>
+                <p class="muted">Headers: day,period,subject_code,teacher_username,room</p>
+                <textarea id="ttCsv" rows="3" placeholder="day,period,subject_code,teacher_username,room&#10;0,1,SE301,teacher,LH-101"></textarea>
+                <button class="secondary" id="importTtBtn" type="button" style="margin-top:6px">Import CSV</button>
+                <h4 style="margin:12px 0 6px">Official timetable file (PDF/PNG/JPG, max 5 MB)</h4>
+                <input type="file" id="ttFileInput" accept=".pdf,.png,.jpg,.jpeg">
+                <button class="secondary" id="uploadTtFileBtn" type="button" style="margin-top:6px">Upload official file</button>
+              </div>
+            </div>
+          </details>
+          <div id="ttEditorMsg" class="form-msg"></div>
+        </div>
+        <div class="card table-card">
+          <div class="tt-grid-wrap">
+            <table class="tt-grid" id="ttGrid"></table>
+          </div>
+          <div id="ttFilesBox" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-analytics" class="view hidden">
+      <div class="section-row">
+        <div><div class="eyebrow">EARLY INTERVENTION</div><h3>Performance analytics &amp; alerts</h3><p class="muted">Identify attendance and academic risks early.</p></div>
+        <div id="analyticsSectionSeg" class="seg"></div>
+      </div>
+      <div class="metrics" style="grid-template-columns:repeat(3,1fr)">
+        <article class="metric"><small>CLASS AVERAGE</small><strong id="analyticsAverage">—</strong><span>Completed subject marks</span></article>
+        <article class="metric"><small>LOW ATTENDANCE</small><strong id="analyticsAttendance">—</strong><span>Below 75%</span></article>
+        <article class="metric"><small>NEEDS ATTENTION</small><strong id="analyticsAlerts">—</strong><span>Low marks or attendance</span></article>
+      </div>
+      <div class="card table-card">
+        <div class="table-head"><h4>Student monitoring list</h4></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>STUDENT</th><th>SECTION</th><th>RESULT</th><th>ATTENDANCE</th><th>ALERT</th></tr></thead><tbody id="analyticsTable"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-feedback" class="view hidden">
+      <div class="section-row"><div><div class="eyebrow">PERSONALISED GUIDANCE</div><h3>Student feedback</h3><p class="muted">Submit feedback and review feedback history.</p></div></div>
+      <div class="card form-card" id="feedbackFormCard">
+        <form id="feedbackForm">
+          <label id="feedbackStudentLabel">Student<select id="feedbackStudent" name="student_id"></select></label>
+          <label>Term / semester<input name="term" value="Current semester" required></label>
+          <label>Strengths<textarea name="strengths" rows="2"></textarea></label>
+          <label>Areas to improve<textarea name="improvement" rows="2"></textarea></label>
+          <label>Remarks / Feedback<textarea name="comment" rows="3"></textarea></label>
+          <button class="primary" type="submit">Save feedback</button>
+        </form>
+        <div id="feedbackMsg" class="form-msg"></div>
+      </div>
+      <div class="card table-card" style="margin-top:16px"><h4>Feedback history</h4><div id="feedbackList"></div></div>
+    </section>
+
+    <footer>GRADE REPORT SYSTEM <span>·</span> Academic prototype <span>·</span> Data stored locally on this computer</footer>
+  </main>
+</div>
+
+<nav class="mobile-nav hidden" id="studentMobileNav" aria-label="Student mobile navigation">
+  <button type="button" data-view="overview">Overview</button>
+  <button type="button" data-view="timetable">Timetable</button>
+  <button type="button" data-view="attendance">Attendance</button>
+  <button type="button" data-view="assessments">Tasks</button>
+  <button type="button" data-view="feedback">Feedback</button>
+</nav>
+
+<div id="cmdPalette" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="modal">
+    <div class="eyebrow">QUICK JUMP</div>
+    <input id="cmdInput" placeholder="Search student name, roll no, section, or page...">
+    <div id="cmdList" class="cmd-list"></div>
+  </div>
+</div>
+
+<div id="slotModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Edit timetable slot">
+  <div class="modal">
+    <h4 id="slotModalTitle" style="margin-top:0">Edit timetable slot</h4>
+    <form id="slotForm">
+      <input type="hidden" id="slotDay"><input type="hidden" id="slotPeriod">
+      <label>Subject<select id="slotSubject"><option value="">Free / None</option></select></label>
+      <label>Teacher<select id="slotTeacher"><option value="">Unassigned</option></select></label>
+      <label>Room<input id="slotRoom" placeholder="e.g. LH-101"></label>
+      <div class="form-msg" id="slotMsg"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button type="button" class="secondary" id="slotDeleteBtn">Clear slot</button>
+        <button type="button" class="secondary" id="slotCancelBtn">Cancel</button>
+        <button type="submit" class="primary">Save slot</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

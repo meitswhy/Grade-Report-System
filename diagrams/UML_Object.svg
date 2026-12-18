@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+<rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="550" y="42" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#17243a">OBJECT DIAGRAM — ILLUSTRATIVE RECORD</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5368b8"/></marker></defs>
+<rect x="60" y="190" width="250" height="140" rx="10" fill="#fff" stroke="#5368b8" stroke-width="2"/>
+<text x="185.0" y="244.0" text-anchor="middle" font-family="Arial" font-size="16" fill="#24334b">student1: Student</text>
+<text x="185.0" y="266.0" text-anchor="middle" font-family="Arial" font-size="16" fill="#24334b">roll_no = DEMO-001</text>
+<text x="185.0" y="288.0" text-anchor="middle" font-family="Arial" font-size="16" fill="#24334b">name = Demo Student</text>
+<rect x="410" y="90" width="260" height="130" rx="10" fill="#fff" stroke="#5368b8" stroke-width="2"/>
+<text x="540.0" y="139.0" text-anchor="middle" font-family="Arial" font-size="16" fill="#24334b">subject1: Subject</text>
+<text x="540.0" y="161.0" text-anchor="middle" font-family="Arial" font-size="16" fill="#24334b">code = SE301</text>
+<text x="540.0" y="183.0" text-anchor="middle" font-family="Arial" font-size="16" fill="#24334b">name = Software Engineering</text>
+<rect x="410" y="350" width="260" height="130" rx="10" fill="#fff" stroke="#5368b8" stroke-width="2"/>
+<text x="540.0" y="410.0" text-anchor="middle" font-family="Arial" font-size="16" fill="#24334b">marks1: Marks</text>
+<text x="540.0" y="432.0" text-anchor="middle" font-family="Arial" font-size="16" fill="#24334b">marks_obtained = 86</text>
+<rect x="790" y="210" width="240" height="150" rx="10" fill="#fff" stroke="#5368b8" stroke-width="2"/>
+<text x="910.0" y="269.0" text-anchor="middle" font-family="Arial" font-size="16" fill="#24334b">report1: GradeReport</text>
+<text x="910.0" y="291.0" text-anchor="middle" font-family="Arial" font-size="16" fill="#24334b">percentage = 86%</text>
+<text x="910.0" y="313.0" text-anchor="middle" font-family="Arial" font-size="16" fill="#24334b">grade = A</text>
+<path d="M310,250 L410,160" stroke="#5368b8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="360.0" y="197.0" text-anchor="middle" font-family="Arial" font-size="12" fill="#52617a">enrolled in</text>
+<path d="M540,220 L540,350" stroke="#5368b8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="540.0" y="277.0" text-anchor="middle" font-family="Arial" font-size="12" fill="#52617a">has marks</text>
+<path d="M670,410 L790,300" stroke="#5368b8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="730.0" y="347.0" text-anchor="middle" font-family="Arial" font-size="12" fill="#52617a">calculated result</text>
+</svg>

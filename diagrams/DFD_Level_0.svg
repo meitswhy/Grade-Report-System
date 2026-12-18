@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600">
+<rect width="100%" height="100%" fill="#f7f9fc"/>
+<text x="550" y="48" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#17243a">LEVEL 0 DFD — MAJOR PROCESSES</text>
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5368b8"/></marker></defs>
+<rect x="70" y="120" width="230" height="100" rx="14" fill="#ffffff" stroke="#5266b7" stroke-width="2"/>
+<text x="185.0" y="164.5" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b">1.0 </text>
+<text x="185.0" y="187.5" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b"> USER & ACADEMIC RECORDS</text>
+<rect x="430" y="120" width="230" height="100" rx="14" fill="#ffffff" stroke="#5266b7" stroke-width="2"/>
+<text x="545.0" y="164.5" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b">2.0 </text>
+<text x="545.0" y="187.5" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b"> MARKS & GRADE PROCESSING</text>
+<rect x="790" y="120" width="230" height="100" rx="14" fill="#ffffff" stroke="#5266b7" stroke-width="2"/>
+<text x="905.0" y="164.5" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b">3.0 </text>
+<text x="905.0" y="187.5" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b"> REPORT GENERATION</text>
+<rect x="100" y="390" width="180" height="85" rx="14" fill="#ffffff" stroke="#5266b7" stroke-width="2"/>
+<text x="190.0" y="427.0" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b">D1 </text>
+<text x="190.0" y="450.0" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b"> STUDENTS & SUBJECTS</text>
+<rect x="455" y="390" width="180" height="85" rx="14" fill="#ffffff" stroke="#5266b7" stroke-width="2"/>
+<text x="545.0" y="427.0" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b">D2 </text>
+<text x="545.0" y="450.0" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b"> MARKS</text>
+<rect x="815" y="390" width="180" height="85" rx="14" fill="#ffffff" stroke="#5266b7" stroke-width="2"/>
+<text x="905.0" y="427.0" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b">D3 </text>
+<text x="905.0" y="450.0" text-anchor="middle" font-family="Arial" font-size="17" fill="#24334b"> GRADE REPORTS</text>
+<path d="M300,170 L430,170" stroke="#5368b8" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<text x="365.0" y="160.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#52617a">academic details</text>
+<path d="M660,170 L790,170" stroke="#5368b8" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<text x="725.0" y="160.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#52617a">calculated results</text>
+<path d="M185,220 L185,390" stroke="#5368b8" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<text x="185.0" y="295.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#52617a">store / retrieve</text>
+<path d="M545,220 L545,390" stroke="#5368b8" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<text x="545.0" y="295.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#52617a">save marks</text>
+<path d="M905,220 L905,390" stroke="#5368b8" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+<text x="905.0" y="295.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#52617a">save reports</text>
+</svg>
